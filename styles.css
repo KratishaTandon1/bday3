@@ -45,16 +45,17 @@ body {
   align-items: center;
   padding: 12px 20px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   color: #fff;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(12, 18, 40, 0.95);
   text-decoration: none;
-  transition: transform 0.2s ease, background 0.2s ease;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
 }
 
 .pill-button:hover {
   transform: translateY(-1px);
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(10, 14, 32, 1);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
 }
 
 .login-footer {
@@ -84,9 +85,9 @@ body {
 }
 
 .cake-cut-popup-card button {
-  background: linear-gradient(135deg, #79d2ff, #ff8ed9);
+  background: linear-gradient(135deg, #11151f, #19203a);
   border: none;
-  color: white;
+  color: #f8fbff;
   padding: 12px 32px;
   border-radius: 20px;
   font-weight: 600;
@@ -97,8 +98,9 @@ body {
 
 .cake-cut-popup-card button:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(255, 132, 195, 0.4);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
 }
+
 
 @keyframes slideInTitle {
   from {
@@ -204,7 +206,7 @@ body {
   border-radius: 999px;
   border: none;
   color: #fff;
-  background: linear-gradient(135deg, #79d2ff, #ff8ed9);
+  background: linear-gradient(135deg, #0b1220, #1a2238);
   cursor: pointer;
   font-size: 1rem;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -212,7 +214,7 @@ body {
 
 .celebration-button:hover {
   transform: translateY(-2px);
-  box-shadow: 0 14px 32px rgba(255, 132, 195, 0.3);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
 }
 
 .card {
@@ -466,7 +468,7 @@ button {
   border: none;
   border-radius: 999px;
   padding: 18px 32px;
-  background: linear-gradient(135deg, #79d2ff, #ff8ed9);
+  background: linear-gradient(135deg, #0e0f0f, #2e2e2e);
   color: #07101f;
   font-weight: 800;
   font-size: 1rem;

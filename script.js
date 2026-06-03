@@ -31,6 +31,12 @@ const isMessagesPage = document.body.classList.contains('messages-page') || wind
 const isImagesPage = document.body.classList.contains('images-page') || window.location.pathname.endsWith('images.html');
 const isGiftPage = document.body.classList.contains('gift-page') || window.location.pathname.endsWith('gift.html');
 
+const isAuthenticated = localStorage.getItem('birthday-auth') === 'true';
+const isProtectedPage = isCakePage || isCelebratePage || isMessagesPage || isImagesPage || isGiftPage;
+if (isProtectedPage && !isAuthenticated) {
+  window.location.href = 'login.html';
+}
+
 const wishInput = document.getElementById('wishInput');
 const makeWishBtn = document.getElementById('makeWishBtn');
 const wishResult = document.getElementById('wishResult');
@@ -74,6 +80,7 @@ if (loginBtn && loginMessage) {
 if (closeLoginPopup) {
   closeLoginPopup.addEventListener('click', () => {
     if (loginPopup) loginPopup.classList.add('hidden');
+    localStorage.setItem('birthday-auth', 'true');
     setTimeout(() => {
       window.location.href = 'cake.html';
     }, 300);
