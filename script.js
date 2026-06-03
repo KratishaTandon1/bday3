@@ -23,6 +23,23 @@ const surprise = document.getElementById('surprise');
 const surpriseExtra = document.getElementById('surpriseExtra');
 const giftPopup = document.getElementById('giftPopup');
 const closeGiftPopup = document.getElementById('closeGiftPopup');
+const audioSrc = './Abhi Toh Party Shuru Hui Hai Khoobsurat 128 Kbps (2).mp3';
+const birthdayAudioElement = document.getElementById('birthdayAudio');
+const birthdayAudio = birthdayAudioElement || new Audio(audioSrc);
+if (!birthdayAudioElement) {
+  birthdayAudio.loop = true;
+  birthdayAudio.preload = 'auto';
+}
+
+birthdayAudio.volume = 0.85;
+
+birthdayAudio.addEventListener('error', (event) => {
+  console.error('Birthday audio failed to load or play', event);
+});
+
+birthdayAudio.addEventListener('play', () => {
+  console.log('Birthday audio started');
+});
 
 const isLoginPage = document.body.classList.contains('login-page') || window.location.pathname.endsWith('login.html');
 const isCakePage = document.body.classList.contains('cake-page') || window.location.pathname.endsWith('cake.html');
@@ -35,6 +52,103 @@ const isAuthenticated = localStorage.getItem('birthday-auth') === 'true';
 const isProtectedPage = isCakePage || isCelebratePage || isMessagesPage || isImagesPage || isGiftPage;
 if (isProtectedPage && !isAuthenticated) {
   window.location.href = 'login.html';
+}
+
+if (isCelebratePage) {
+  if (celebrationSection) {
+    celebrationSection.classList.remove('hidden');
+  }
+  if (readMessagesBtn) {
+    readMessagesBtn.classList.remove('hidden');
+  }
+}
+
+let audioPositionTimer = null;
+
+function saveAudioPosition() {
+  if (!birthdayAudio || typeof birthdayAudio.currentTime !== 'number' || isNaN(birthdayAudio.currentTime)) return;
+  localStorage.setItem('birthday-audio-position', birthdayAudio.currentTime.toString());
+}
+
+function startAudioPositionSaver() {
+  if (audioPositionTimer) return;
+  audioPositionTimer = setInterval(saveAudioPosition, 1000);
+}
+
+function stopAudioPositionSaver() {
+  if (!audioPositionTimer) return;
+  clearInterval(audioPositionTimer);
+  audioPositionTimer = null;
+}
+
+function seekSavedAudioPosition() {
+  if (!birthdayAudio) return;
+  const savedTime = parseFloat(localStorage.getItem('birthday-audio-position'));
+  if (!isNaN(savedTime) && savedTime > 0) {
+    const setCurrent = () => {
+      if (birthdayAudio.duration && savedTime <= birthdayAudio.duration) {
+        birthdayAudio.currentTime = savedTime;
+      }
+    };
+    if (birthdayAudio.readyState >= 1) {
+      setCurrent();
+    } else {
+      birthdayAudio.addEventListener('loadedmetadata', setCurrent, { once: true });
+    }
+  }
+}
+
+function initBirthdayAudio() {
+  if (!birthdayAudio) return;
+  birthdayAudio.loop = true;
+
+  const wasStarted = localStorage.getItem('birthday-audio-started') === 'true';
+  if (wasStarted) {
+    seekSavedAudioPosition();
+    birthdayAudio.muted = false;
+    const playPromise = birthdayAudio.play();
+    if (playPromise !== undefined) {
+      playPromise
+        .then(() => {
+          localStorage.setItem('birthday-audio-started', 'true');
+          startAudioPositionSaver();
+        })
+        .catch(() => {
+          // Autoplay blocked; a later user gesture can resume.
+        });
+    } else {
+      localStorage.setItem('birthday-audio-started', 'true');
+      startAudioPositionSaver();
+    }
+  }
+}
+
+function startBirthdayAudio(onStarted) {
+  if (!birthdayAudio) {
+    if (typeof onStarted === 'function') onStarted(false);
+    return;
+  }
+
+  birthdayAudio.loop = true;
+  seekSavedAudioPosition();
+  birthdayAudio.muted = false;
+
+  const playPromise = birthdayAudio.play();
+  if (playPromise !== undefined) {
+    playPromise
+      .then(() => {
+        localStorage.setItem('birthday-audio-started', 'true');
+        startAudioPositionSaver();
+        if (typeof onStarted === 'function') onStarted(true);
+      })
+      .catch(() => {
+        if (typeof onStarted === 'function') onStarted(false);
+      });
+  } else {
+    localStorage.setItem('birthday-audio-started', 'true');
+    startAudioPositionSaver();
+    if (typeof onStarted === 'function') onStarted(true);
+  }
 }
 
 const wishInput = document.getElementById('wishInput');
@@ -70,10 +184,6 @@ if (loginBtn && loginMessage) {
 
     loginMessage.textContent = 'Cake aa raha hai... Thoda wait karo.';
     loginMessage.classList.add('active');
-    if (cakeSection) {
-      cakeSection.classList.remove('hidden');
-      if (cutCakeBtn) cutCakeBtn.focus();
-    }
   });
 }
 
@@ -81,9 +191,9 @@ if (closeLoginPopup) {
   closeLoginPopup.addEventListener('click', () => {
     if (loginPopup) loginPopup.classList.add('hidden');
     localStorage.setItem('birthday-auth', 'true');
-    setTimeout(() => {
+    startBirthdayAudio(() => {
       window.location.href = 'cake.html';
-    }, 300);
+    });
   });
 }
 
@@ -97,9 +207,6 @@ if (cutCakeBtn) {
         createBalloons(12);
         if (closeCakeCutPopup) closeCakeCutPopup.focus();
       }
-    } else {
-      if (cakeSection) cakeSection.classList.remove('hidden');
-      startStorySequence();
     }
   });
 }
@@ -192,6 +299,15 @@ if (closeGiftPopup) {
   });
 }
 
+initBirthdayAudio();
+
+window.addEventListener('click', () => {
+  if (!birthdayAudio) return;
+  if (birthdayAudio.paused && localStorage.getItem('birthday-audio-started') === 'true') {
+    birthdayAudio.play().catch(() => {});
+  }
+});
+
 if (songBtn) {
   songBtn.addEventListener('click', () => {
     if (isPlayingSong) {
@@ -236,24 +352,14 @@ function startStorySequence() {
   revealLine();
 }
 
-function revealImageGallery() {
-  imageGrid.classList.remove('hidden');
-  let index = 0;
-
-  function revealCard() {
-    if (index >= imageCards.length) {
-      showSurpriseButton();
-      return;
-    }
-
-    const card = imageCards[index];
+function revealAnimatedGallery() {
+  if (!imageCards.length) return;
+  imageCards.forEach((card, index) => {
     card.classList.remove('hidden');
-    card.classList.add('fade-in');
-    index += 1;
-    setTimeout(revealCard, 500);
-  }
-
-  revealCard();
+    card.classList.add('gallery-animate');
+    card.style.animationDelay = `${index * 0.18}s`;
+  });
+  if (nowGiftBtn) nowGiftBtn.classList.remove('hidden');
 }
 
 function startMessageSequence() {
@@ -285,23 +391,44 @@ function startMessageSequence() {
   revealLine();
 }
 
-function revealAnimatedGallery() {
-  if (!imageCards.length) return;
-  imageCards.forEach((card, index) => {
-    card.classList.remove('hidden');
-    card.classList.add('gallery-animate');
-    card.style.animationDelay = `${index * 0.18}s`;
-  });
-  if (nowGiftBtn) nowGiftBtn.classList.remove('hidden');
+function createHearts(count) {
+  for (let i = 0; i < count; i += 1) {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.style.left = `${Math.random() * 90 + 5}%`;
+    heart.style.bottom = `${Math.random() * 10 + 5}%`;
+    heart.style.animation = `float ${Math.random() * 1.5 + 2.5}s ease-out forwards`;
+    heart.style.opacity = `${Math.random() * 0.4 + 0.6}`;
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 4500);
+  }
 }
 
-function showSurpriseButton() {
-  surpriseBtn.classList.remove('hidden');
-  surpriseBtn.textContent = 'Open Birthday Gift';
+function createConfetti(count) {
+  for (let i = 0; i < count; i += 1) {
+    const confetti = document.createElement('div');
+    confetti.className = 'confetti';
+    confetti.style.left = `${Math.random() * 100}%`;
+    confetti.style.background = `hsl(${Math.random() * 360}, 85%, 65%)`;
+    confetti.style.animationDuration = `${Math.random() * 1.2 + 1.8}s`;
+    confetti.style.animationDelay = `${Math.random() * 0.2}s`;
+    document.body.appendChild(confetti);
+    setTimeout(() => confetti.remove(), 2800);
+  }
 }
 
-function openGiftPopup() {
-  giftPopup.classList.remove('hidden');
+function createBalloons(count) {
+  const colors = ['#ff6b9d', '#c44569', '#f8b195', '#ff9a56', '#ffa07a'];
+  for (let i = 0; i < count; i += 1) {
+    const balloon = document.createElement('div');
+    balloon.className = 'balloon';
+    balloon.style.left = `${Math.random() * 100}%`;
+    balloon.style.bottom = '-50px';
+    balloon.style.background = colors[Math.floor(Math.random() * colors.length)];
+    balloon.style.animationDelay = `${Math.random() * 0.3}s`;
+    document.body.appendChild(balloon);
+    setTimeout(() => balloon.remove(), 4000);
+  }
 }
 
 function playSong() {
@@ -313,7 +440,7 @@ function playSong() {
   const lengths = [0.32, 0.32, 0.32, 0.32, 0.32, 0.32, 0.32, 0.6];
   let startTime = audioContext.currentTime + 0.1;
 
-  activeOscillators.forEach(osc => {
+  activeOscillators.forEach((osc) => {
     try {
       osc.stop();
     } catch (error) {
@@ -344,7 +471,7 @@ function playSong() {
 }
 
 function stopSong() {
-  activeOscillators.forEach(osc => {
+  activeOscillators.forEach((osc) => {
     try {
       osc.stop();
     } catch (error) {
@@ -353,58 +480,5 @@ function stopSong() {
   });
   activeOscillators = [];
   isPlayingSong = false;
-  songBtn.textContent = 'Play Song';
-}
-
-function createHearts(count) {
-  for (let i = 0; i < count; i++) {
-    const heart = document.createElement('div');
-    heart.className = 'heart';
-    heart.style.left = `${Math.random() * 90 + 5}%`;
-    heart.style.bottom = `${Math.random() * 10 + 5}%`;
-    heart.style.animation = `float ${Math.random() * 1.5 + 2.5}s ease-out forwards`;
-    heart.style.opacity = `${Math.random() * 0.4 + 0.6}`;
-    document.body.appendChild(heart);
-    setTimeout(() => heart.remove(), 4500);
-  }
-}
-
-function createConfetti(count) {
-  for (let i = 0; i < count; i++) {
-    const confetti = document.createElement('div');
-    confetti.className = 'confetti';
-    confetti.style.left = `${Math.random() * 100}%`;
-    confetti.style.background = `hsl(${Math.random() * 360}, 85%, 65%)`;
-    confetti.style.animationDuration = `${Math.random() * 1.2 + 1.8}s`;
-    confetti.style.animationDelay = `${Math.random() * 0.2}s`;
-    document.body.appendChild(confetti);
-    setTimeout(() => confetti.remove(), 2800);
-  }
-}
-
-function createBalloons(count) {
-  const colors = ['#ff6b9d', '#c44569', '#f8b195', '#ff9a56', '#ffa07a'];
-  for (let i = 0; i < count; i++) {
-    const balloon = document.createElement('div');
-    balloon.className = 'balloon';
-    balloon.style.left = `${Math.random() * 100}%`;
-    balloon.style.bottom = '-50px';
-    balloon.style.background = colors[Math.floor(Math.random() * colors.length)];
-    balloon.style.animationDelay = `${Math.random() * 0.3}s`;
-    document.body.appendChild(balloon);
-    setTimeout(() => balloon.remove(), 4000);
-  }
-}
-
-// Trigger celebration animation on the celebration page
-if (celebrationSection && isCelebratePage) {
-  celebrationSection.classList.remove('hidden');
-  setTimeout(() => {
-    createHearts(20);
-    createConfetti(45);
-    createBalloons(12);
-    if (readMessagesBtn) {
-      readMessagesBtn.classList.remove('hidden');
-    }
-  }, 1200);
+  if (songBtn) songBtn.textContent = 'Play Song';
 }
