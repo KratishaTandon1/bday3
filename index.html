@@ -1,0 +1,155 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <div class="page">
+    <div class="topbar">
+      <a class="pill-button" href="login.html">Login Page</a>
+    </div>
+
+    <div class="card main-card">
+      <span class="badge">Happy Birthday 🎉</span>
+      <h1>Happy Birthday meri <span>special one</span></h1>
+      <p class="subtitle">Aaj aapka birthday hai, aaj aapke liye ek chotu sa gift</p>
+
+      <div id="celebrationSection" class="celebration-section hidden">
+        <h1 class="celebration-title">Happy Birthday mere special one 🎉</h1>
+        <p class="celebration-text">Aaj aapka birthday hai, aaj aapke liye ek chotu sa gift</p>
+        <button type="button" id="readMessagesBtn" class="celebration-button hidden">aapke liye kuch msg chalo padte h</button>
+      </div>
+
+      <div class="feature-row">
+        <div class="feature-card">
+          <h2>✨ Birthday Vibes</h2>
+          <p>Soft theme, colorful glow aur cake jaisa feel.</p>
+        </div>
+        <div class="feature-card">
+          <h2>🎶 Play Song</h2>
+          <p>Song bajega bina external audio file ke.</p>
+        </div>
+        <div class="feature-card">
+          <h2>🔄 Image Spin</h2>
+          <p>Gallery images ab ghoomenge, page pe hi eye candy.</p>
+        </div>
+      </div>
+
+      <div id="cakeSection" class="cake-section hidden">
+        <div class="cake-card">
+          <div class="cake-top">
+            <span class="candle">🕯️</span>
+          </div>
+          <div class="cake-body">
+            <p>Cake aa gaya! Ab cake cut karte hain.</p>
+          </div>
+          <button type="button" id="cutCakeBtn">Cut Cake</button>
+        </div>
+      </div>
+
+      <div id="storyMessages" class="story-messages hidden"></div>
+
+      <div class="section-title">
+        <span>Gallery</span>
+        <h2>Special Images</h2>
+      </div>
+
+      <div class="image-grid hidden">
+        <div class="image-card hidden">
+          <img src="https://m.media-amazon.com/images/I/81HS-bdiWbL._AC_UF894,1000_QL80_.jpg" alt="Birthday image 1" loading="lazy" />
+          <div class="image-info">
+            <p>Photo 1</p>
+            <span>Special frame</span>
+          </div>
+        </div>
+        <div class="image-card hidden">
+          <img src="https://yt3.googleusercontent.com/qLnohTYKLI4RyyNXAZlx1GAF5ZJwcSfO26r0Efby1vkgVyIcvYwWpDQ0WCUj_2d3hCZSBwOmdg=s900-c-k-c0x00ffffff-no-rj" alt="Birthday image 2" loading="lazy" />
+          <div class="image-info">
+            <p>Photo 2</p>
+            <span>Sweet moment</span>
+          </div>
+        </div>
+        <div class="image-card hidden">
+          <img src="https://i.pinimg.com/236x/8e/10/39/8e1039870e1dafb2087cbcf86e37a1d7.jpg" alt="Birthday image 3" loading="lazy" />
+          <div class="image-info">
+            <p>Photo 3</p>
+            <span>Beautiful frame</span>
+          </div>
+        </div>
+        <div class="image-card hidden">
+          <img src="https://i.pinimg.com/236x/03/66/db/0366db4045101e8d9b85b28e25c3391e.jpg" alt="Birthday image 4" loading="lazy" />
+          <div class="image-info">
+            <p>Photo 4</p>
+            <span>Lovely mood</span>
+          </div>
+        </div>
+        <div class="image-card hidden">
+          <img src="https://i.pinimg.com/236x/07/2e/ce/072ece9ff6c11f686dae85359b415414.jpg" alt="Birthday image 5" loading="lazy" />
+          <div class="image-info">
+            <p>Photo 5</p>
+            <span>Happy vibe</span>
+          </div>
+        </div>
+        <div class="image-card hidden">
+          <img src="https://i.pinimg.com/736x/53/fc/6f/53fc6f4eb8580f3db514c393f7e0143e.jpg" alt="Birthday image 6" loading="lazy" />
+          <div class="image-info">
+            <p>Photo 6</p>
+            <span>Love moment</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bubbles">
+        <div class="bubble">
+          <p>aap mere favourite feature hai — bina aapke mera system hang ho jata.</p>
+        </div>
+        <div class="bubble">
+          <p>aapki smile se mera system <span class="highlight">har din shi</span> ho jata.</p>
+        </div>
+        <div class="bubble">
+          <p>aap hi mera debugger ho, aap hi meri best support har time.</p>
+        </div>
+      </div>
+
+      <div class="code-block">
+        <pre><code>// Birthday logic for meri jaan
+const tu = "special";
+let dil = 0;
+
+for (let din = 1; din <= 10000; din++) {
+  if (tu === "special") {
+    dil += 100;
+  }
+}
+
+console.log("Happy Birthday mere sweet heart!");</code></pre>
+      </div>
+
+      <div class="message">
+        <p>aap sweet ho, aap emotional ho, aap ekdum unique ho — aur ye sab bilkul jooth hai.</p>
+      </div>
+
+      <button id="surpriseBtn" class="hidden">Open Birthday Gift</button>
+      <div id="surprise" class="surprise hidden">
+        <p>aap mere <span class="highlight">constant</span> ho, mera forever dependency.</p>
+        <p>Wish karti hu: aap hamesha khush rahe, aapki smile humesha rahe</p>
+        <div id="surpriseExtra" class="surprise-extra hidden">
+          <p>Aaj sirf aapka din hai, aap sabse zyada special ho, aur main hamesha aapke saath hoon.</p>
+          <p>Ab surprise kham — bas aap muskuraate rehna.</p>
+        </div>
+      </div>
+      <div id="giftPopup" class="gift-popup hidden">
+        <div class="gift-popup-card">
+          <h2>Happy Birthday!</h2>
+          <p>Ye special gift tumhare liye. Khul gaya to ek aur surprise milega.</p>
+          <button type="button" id="closeGiftPopup">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Birthday Login</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="script.js"></script>
+</head>
+<body class="login-page">
+  <div class="page">
+    <div class="card login-card">
+      <div class="login-header">
+        <!-- <span class="login-badge">Login</span> -->
+        <h2>happy birthday!</h2>
+        <!-- <p class="login-note">Sirf ek click aur tumhare liye special birthday experience shuru.</p> -->
+      </div>
+      <form class="login-form">
+        <label>
+          Username
+          <input type="text" id="loginEmail" placeholder="special@example.com" />
+        </label>
+        <label>
+          Password
+          <input type="password" id="loginPassword" placeholder="*******" />
+        </label>
+        <div class="login-actions">
+          <button type="button" id="loginBtn">Login</button>
+        </div>
+        <div id="loginMessage" class="login-message">little little jaldi jaldi dekho</div>
+      </form>
+    </div>
+  </div>
+
+  <div id="loginPopup" class="login-popup hidden">
+    <div class="login-popup-card">
+      <h2>Welcome! 🎉</h2>
+      <p>be ready bubu</p>
+      <button type="button" id="closeLoginPopup">Chalo!</button>
+    </div>
+  </div>
+</body>
+</html>
